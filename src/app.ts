@@ -6,10 +6,17 @@ import express, {
 import { userRouter } from "./modules/users/user.route";
 import { profileRoute } from "./modules/profiles/profile.route";
 import { authRoute } from "./modules/auth/auth.route";
-import fs from "fs"
 import logger from "./middleware/logger";
-const app: Application = express();
+import globalErrorHandler from "./middleware/globalErrorHandler";
+import cors from "cors"
 
+
+const app: Application = express();
+const corsOptions = {
+  origin: ['http://localhost:3000'],
+  optionsSuccessStatus: 200,
+}
+app.use(cors(corsOptions))
 app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
@@ -28,5 +35,7 @@ app.get("/", (req: Request, res: Response) => {
     message: "This is root route",
   });
 });
+
+app.use(globalErrorHandler);
 
 export default app;
