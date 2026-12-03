@@ -26,15 +26,17 @@ const getAllUsers = async (req: Request, res: Response) => {
   console.log("From Controller", req.user);
   try {
     const result = await userService.getAllUsersFromDB();
-    res.status(200).json({
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "Users retrived successfully!!",
       data: result.rows,
     });
   } catch (error: any) {
-    res.status(500).json({
+    sendResponse(res, {
+      statusCode: 500,
       success: false,
-      message: error.message,
+      message: error?.message,
       error: error,
     });
   }
@@ -45,20 +47,23 @@ const getUser = async (req: Request, res: Response) => {
 
     const result = await userService.getUserFromDB(id as string);
     if (result.rowCount === 0) {
-      return res.status(404).json({
+      return sendResponse(res, {
+        statusCode: 404,
         success: false,
         message: "User Not found!!",
       });
     }
-    res.status(200).json({
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "User retrived successfully!!",
       data: result.rows[0],
     });
   } catch (error: any) {
-    res.status(500).json({
+    sendResponse(res, {
+      statusCode: 500,
       success: false,
-      message: error.message,
+      message: error?.message,
       error: error,
     });
   }
@@ -69,20 +74,23 @@ const updateUser = async (req: Request, res: Response) => {
     const { id } = req.params;
     const result = await userService.updateUserFromDB(req.body, id as string);
     if (result.rowCount === 0) {
-      return res.status(404).json({
+      return sendResponse(res, {
+        statusCode: 404,
         success: false,
         message: "User Not found!!",
       });
     }
-    res.status(200).json({
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "User Info Updated successfully!!",
       data: result.rows[0],
     });
   } catch (error: any) {
-    res.status(500).json({
+    sendResponse(res, {
+      statusCode: 500,
       success: false,
-      message: error.message,
+      message: error?.message,
       error: error,
     });
   }
@@ -93,19 +101,22 @@ const deleteUser = async (req: Request, res: Response) => {
     const { id } = req.params;
     const result = await userService.deleteUserFromDB(id as string);
     if (result.rowCount === 0) {
-      return res.status(404).json({
+      return sendResponse(res, {
+        statusCode: 404,
         success: false,
         message: "User Not found!!",
       });
     }
-    res.status(200).json({
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "User Deleted Successfully!!",
     });
   } catch (error: any) {
-    res.status(500).json({
+    sendResponse(res, {
+      statusCode: 500,
       success: false,
-      message: error.message,
+      message: error?.message,
       error: error,
     });
   }

@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
+import sendResponse from "../utils/sencResponse";
 
 const globalErrorHandler = (
   err: any,
@@ -8,7 +9,8 @@ const globalErrorHandler = (
 ) => {
   console.error(err.stack); // Log the error
 
-  res.status(500).json({
+  sendResponse(res, {
+    statusCode: 500,
     success: false,
     message: err.message || "Internal Server Error",
   });

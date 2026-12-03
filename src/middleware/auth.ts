@@ -3,6 +3,7 @@ import jwt, { type JwtPayload } from "jsonwebtoken";
 import config from "../config/config";
 import { pool } from "../db";
 import type { Role } from "../types";
+import sendResponse from "../utils/sencResponse";
 
 const auth = (...roles: Role[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
@@ -13,7 +14,8 @@ const auth = (...roles: Role[]) => {
       const token = req.headers.authorization;
       //console.log("Authorization Header:", token);
       if (!token) {
-        return res.status(401).json({
+        return sendResponse(res, {
+          statusCode: 401,
           success: false,
           message: "You are not authorized!",
         });
@@ -34,14 +36,16 @@ const auth = (...roles: Role[]) => {
       // console.log(user.rows[0]);
 
       if (user.rowCount === 0) {
-        return res.status(404).json({
+        return sendResponse(res, {
+          statusCode: 404,
           success: false,
           message: "user not found!",
         });
       }
 
       if (!user.rows[0].is_active) {
-        return res.status(403).json({
+        return sendResponse(res, {
+          statusCode: 403,
           success: false,
           message: "forbidden!",
         });
@@ -50,7 +54,8 @@ const auth = (...roles: Role[]) => {
       //user.role ="admin"
 
       if (roles.length && !roles.includes(user.rows[0].role)) {
-        return res.status(401).json({
+        return sendResponse(res, {
+          statusCode: 401,
           success: false,
           message: "You are not authorized!",
         });

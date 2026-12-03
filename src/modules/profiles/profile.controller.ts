@@ -19,17 +19,6 @@ try {
       message: error?.message,
       error: error,
     });
-//      res.status(201).json({
-//       success: true,
-//       message: ,
-//       data: result.rows[0],
-//     });
-// } catch (error: any) {
-//     res.status(500).json({
-//       success: false,
-//       message: error.message,
-//       error: error,
-//     });
   }
 }
 
